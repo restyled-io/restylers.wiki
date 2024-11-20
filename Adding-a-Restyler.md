@@ -16,9 +16,10 @@ Restylers that operate on the same file-types.
 
 1. `git`
 1. Docker
-1. [Haskell tool-chain][stack] and [just][] (to run tests)
+1. [Haskell tool-chain][stack], [restyler installed][restyler], and [just][] (to run tests)
 
 [stack]: https://docs.haskellstack.org/en/stable/
+[restyler]: https://github.com/restyled-io/restyler?tab=readme-ov-file#installation
 [just]: https://just.systems/man/en/chapter_1.html
 
 To get started, check out the `restyled-io/restylers`, repository:
