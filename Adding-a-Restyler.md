@@ -103,7 +103,7 @@ That's it! Open a Pull Request and we'll go from there.
 
 When your change lands in `main`, we will promote them to the `dev` channel.
 This should make it easy for you to use yourself and impact any other users who
-run `dev`. See [here](/docs/restyler-versions) for how channels work generally.
+run `dev`. See [here](https://github.com/restyled-io/restyler/wiki/Restylers-Versions) for how channels work generally.
 
 On the 1st and 15th of every month, `dev` is promoted to `stable`, releasing
 your changes to our entire user base.
