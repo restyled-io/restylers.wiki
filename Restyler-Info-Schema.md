@@ -81,7 +81,10 @@ metadata:
 
 ## Auto Enable
 
-The `auto_enable` key is used to control when the Restyler is automatically enabled for a project. When an `auto_enable` key is present, the `enabled` key should be removed.
+The `auto_enable` key is used to control when the Restyler is automatically enabled for a project.
+
+> [!NOTE]
+> When an `auto_enable` key is present, the `enabled` key should be removed.
 
 Declaring the key as an object with no properties means to unconditionally enable:
 
@@ -98,7 +101,7 @@ auto_enable:
   config_patterns: [...]
 ```
 
-This condition is checked first, and if auto-enabling occurs, no other conditions are checked. Otherwise, additional keys can be used. For example, the `group` key declares the Restyler as part of a named group:
+Providing the `group` key declares the Restyler as part of a named group:
 
 ```yaml
 auto_enable:
@@ -107,7 +110,16 @@ auto_enable:
     priority: 
 ```
 
-Only one Restyler in a group should be enabled at a time (assuming not configuration files were found). Restyled will enable the one with the highest `group.priority`, unless the user has explicitly enabled members of the group herself.
+Restyled will enable only the highest `group.priority` for each `group.name`.
+
+> [!NOTE]
+>
+> Grouping and priority are only used if:
+>
+> 1. No auto-enabling by `config_patterns` occurred
+> 1. The user has not explicitly enabled any group member(s)
+>
+> Otherwise, either of these are respected as stronger signals.
 
 ---
 
