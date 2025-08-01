@@ -13,6 +13,13 @@ version_cmd: |
 
 ```yaml
 enabled: false
+auto_enable:
+  config_patterns:
+    - ".foo.yaml"
+    - ".foo/*.yaml"
+  group:
+    name: "Foos"
+    priority: 10
 name: foo
 version_cmd: |
   foo --version
@@ -44,7 +51,12 @@ metadata:
 
 | Key                                 | Type            | Default value | Details                                                                                                                                                          |
 | ----------------------------------- | --------------- | ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `enabled`                           | `bool`          | `false`       | Run in the default configuration?                                                                                                                                |
+| `enabled`                           | `bool`          | `false`       | Run in the default configuration? **Deprecated**, prefer `auto_enable`                                                                                      |
+| `auto_enable`                       | AutoEnable      | | See below |
+| `auto_enable.config_patterns`       | `[Glob]`        | | |
+| `auto_enable.group`                 | AutoEnableGroup | | |
+| `auto_enable.group.name`            | `string`        | required | |
+| `auto_enable.group.priority`        | `number`        | required | |
 | `name`                              | `string`        | **required**  | Unique name for this Restyler                                                                                                                                    |
 | `version_cmd`\*                   | `string`        |               | A command to run to get the Restyler's version                                                                                                                   |
 | `version`                           | `string`        |               | An explicit version to use (overrides `version_cmd`)                                                                                                             |
@@ -66,6 +78,36 @@ metadata:
 | `metadata.tests[].extension`        | `string`        | `.temp`       | Extension to use for restyled file                                                                                                                               |
 | `metadata.tests[].contents`         | `string`        | **required**  | Content to be restyled as the test                                                                                                                               |
 | `metadata.tests[].restyled`         | `string`        | **required**  | Expected content after restyling                                                                                                                                 |
+
+## Auto Enable
+
+The `auto_enable` key is used to control when the Restyler is automatically enabled for a project. When an `auto_enabled` key is present, the `enabled` key should be removed. This is because `auto_enable` will override it to enabled _or not_, and we want that to be the only way that enabling is decided (not by falling back to some underlying `enabled` key).
+
+Declaring the key as an object with no properties means to unconditionally enable:
+
+```yaml
+auto_enable: {}
+```
+
+This has the same affect as `enabled: true`.
+
+Providing the `config_patterns` key means to enable if a path exists matching any of the patterns:
+
+```yaml
+auto_enable:
+  config_patterns: [...]
+```
+
+This condition is checked first, and if auto-enabling occurs, no other conditions are checked. Otherwise, additional keys can be used. For example, the `group` key declares the Restyler as part of a named group:
+
+```yaml
+auto_enable:
+  group:
+    name: "..."
+    priority: 
+```
+
+Only one Restyler in a group should be enabled at a time (assuming not configuration files were found). Restyled will enable the one with the highest `group.priority`, unless the user has explicitly enabled members of the group herself.
 
 ---
 
