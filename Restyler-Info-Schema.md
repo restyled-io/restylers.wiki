@@ -81,7 +81,7 @@ metadata:
 
 ## Auto Enable
 
-The `auto_enable` key is used to control when the Restyler is automatically enabled for a project. When an `auto_enabled` key is present, the `enabled` key should be removed. This is because `auto_enable` will override it to enabled _or not_, and we want that to be the only way that enabling is decided (not by falling back to some underlying `enabled` key).
+The `auto_enable` key is used to control when the Restyler is automatically enabled for a project. When an `auto_enabled` key is present, the `enabled` key should be removed.
 
 Declaring the key as an object with no properties means to unconditionally enable:
 
