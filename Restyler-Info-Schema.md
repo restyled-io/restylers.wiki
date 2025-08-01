@@ -92,7 +92,7 @@ Declaring the key as an object with no properties means to unconditionally enabl
 auto_enable: {}
 ```
 
-This has the same affect as `enabled: true`.
+This has the same effect as `enabled: true`.
 
 Providing the `config_patterns` key means to enable if a path exists matching any of the patterns:
 
@@ -118,8 +118,6 @@ Restyled will enable only the highest `group.priority` for each `group.name`.
 >
 > 1. No auto-enabling by `config_patterns` occurred
 > 1. The user has not explicitly enabled any group member(s)
->
-> Otherwise, either of these are respected as stronger signals.
 
 ---
 
