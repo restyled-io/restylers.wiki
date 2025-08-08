@@ -55,8 +55,8 @@ metadata:
 | `auto_enable`                       | AutoEnable      | | See below |
 | `auto_enable.config_patterns`       | `[Glob]`        | | |
 | `auto_enable.group`                 | AutoEnableGroup | | |
-| `auto_enable.group.name`            | `string`        | required | |
-| `auto_enable.group.priority`        | `number`        | required | |
+| `auto_enable.group.name`            | `string`        | **required** | |
+| `auto_enable.group.priority`        | `number`        | **required** | |
 | `name`                              | `string`        | **required**  | Unique name for this Restyler                                                                                                                                    |
 | `version_cmd`\*                   | `string`        |               | A command to run to get the Restyler's version                                                                                                                   |
 | `version`                           | `string`        |               | An explicit version to use (overrides `version_cmd`)                                                                                                             |
